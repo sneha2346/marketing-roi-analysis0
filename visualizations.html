@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section id="visuals" class="visuals-section anim-slide-up">
+    <div class="section-title">
+        <h2 class="page-header">Analytical Visualizations</h2>
+        <p>Interactive tracking of campaign returns and spending trends.</p>
+    </div>
+    
+    <div class="gallery-grid">
+        <div class="img-card large anim-zoom-in" style="animation-delay: 0.1s;">
+            <h4>ROI by Campaign</h4>
+            <div class="img-zoom-wrapper">
+                <img src="/images/roi_by_campaign.png" alt="ROI by Campaign">
+            </div>
+        </div>
+        
+        <div class="img-card anim-zoom-in" style="animation-delay: 0.2s;">
+            <h4>CAC by Channel</h4>
+            <div class="img-zoom-wrapper">
+                <img src="/images/cac_by_channel.png" alt="CAC by Channel">
+            </div>
+        </div>
+
+        <div class="img-card anim-zoom-in" style="animation-delay: 0.3s;">
+            <h4>Revenue vs Cost Tracker</h4>
+            <div class="img-zoom-wrapper">
+                <img src="/images/revenue_vs_cost.png" alt="Revenue vs Cost">
+            </div>
+        </div>
+        
+        <div class="img-card large anim-zoom-in" style="animation-delay: 0.4s;">
+            <h4>Monthly Time Trends</h4>
+            <div class="img-zoom-wrapper">
+                <img src="/images/time_trends.png" alt="Time Trends">
+            </div>
+        </div>
+        
+        <div class="img-card large anim-zoom-in" style="animation-delay: 0.5s;">
+            <h4>K-Means Campaign Segmentation</h4>
+            <div class="img-zoom-wrapper">
+                <img src="/images/clusters.png" alt="K-Means Clusters">
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

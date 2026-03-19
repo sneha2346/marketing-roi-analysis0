@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketing Campaign Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="dashboard-container">
+        
+        <!-- Header -->
+        <header class="header anim-fade-in">
+            <div class="logo">
+                <span class="logo-icon">✨</span>
+                <h1>Campaign<span class="highlight">Optimizer</span></h1>
+            </div>
+            <nav class="nav">
+                <a href="#overview">Overview</a>
+                <a href="#channels">Channels</a>
+                <a href="#visuals">Visualizations</a>
+            </nav>
+        </header>
+
+        <!-- KPI Summary row -->
+        <section id="overview" class="metrics-grid anim-slide-up">
+            <div class="metric-card">
+                <p class="metric-label">Total Spend</p>
+                <h2 class="metric-value">{{ stats.total_spend }}</h2>
+            </div>
+            <div class="metric-card">
+                <p class="metric-label">Total Revenue</p>
+                <h2 class="metric-value">{{ stats.total_revenue }}</h2>
+            </div>
+            <div class="metric-card highlight-card">
+                <p class="metric-label">Overall ROI</p>
+                <h2 class="metric-value">{{ stats.total_roi }}</h2>
+            </div>
+            <div class="metric-card">
+                <p class="metric-label">Campaign Records</p>
+                <h2 class="metric-value">{{ stats.total_records }}</h2>
+            </div>
+        </section>
+
+        <!-- Top and Bottom Channels -->
+        <section id="channels" class="channel-performance anim-slide-up" style="animation-delay: 0.1s;">
+            <div class="table-card">
+                <div class="card-header">
+                    <h3>🏆 Top 3 Efficient Channels</h3>
+                    <p>Channels yielding the highest ROI and lowest acquisition cost.</p>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Channel</th>
+                            <th>CAC ($)</th>
+                            <th>ROI</th>
+                            <th>Conversion Rate</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for ch in top_channels %}
+                        <tr>
+                            <td class="font-bold">{{ ch['Channel'] }}</td>
+                            <td>${{ "%.2f"|format(ch['CAC']) }}</td>
+                            <td class="text-green">+{{ "%.2f"|format(ch['ROI'] * 100) }}%</td>
+                            <td>{{ "%.2f"|format(ch['CR'] * 100) }}%</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-card">
+                <div class="card-header">
+                    <h3>⚠️ Worst 3 Performing Channels</h3>
+                    <p>Channels bleeding budget that require optimization or stoppage.</p>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Channel</th>
+                            <th>CAC ($)</th>
+                            <th>ROI</th>
+                            <th>Conversion Rate</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for ch in bottom_channels %}
+                        <tr>
+                            <td class="font-bold">{{ ch['Channel'] }}</td>
+                            <td>${{ "%.2f"|format(ch['CAC']) }}</td>
+                            <td class="text-red">{{ "%.2f"|format(ch['ROI'] * 100) }}%</td>
+                            <td>{{ "%.2f"|format(ch['CR'] * 100) }}%</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Visualizations Grid -->
+        <section id="visuals" class="visuals-section anim-slide-up" style="animation-delay: 0.2s;">
+            <div class="section-title">
+                <h2>Analytical Visualizations</h2>
+                <p>Graphical representations of campaign returns and spending trends.</p>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="img-card large">
+                    <h4>ROI by Campaign</h4>
+                    <img src="/images/roi_by_campaign.png" alt="ROI by Campaign">
+                </div>
+                
+                <div class="img-card">
+                    <h4>CAC by Channel</h4>
+                    <img src="/images/cac_by_channel.png" alt="CAC by Channel">
+                </div>
+
+                <div class="img-card">
+                    <h4>Revenue vs Cost Tracker</h4>
+                    <img src="/images/revenue_vs_cost.png" alt="Revenue vs Cost">
+                </div>
+                
+                <div class="img-card large">
+                    <h4>Monthly Time Trends</h4>
+                    <img src="/images/time_trends.png" alt="Time Trends">
+                </div>
+                
+                <div class="img-card large">
+                    <h4>K-Means Campaign Segmentation</h4>
+                    <img src="/images/clusters.png" alt="K-Means Clusters">
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>Built with ☕ and Python Flask. Advanced Analytics & ROI Engine.</p>
+        </footer>
+
+    </div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="recommendations-page anim-slide-up">
+    <div class="section-title">
+        <h2 class="page-header">AI-Powered Strategic Insights</h2>
+        <p>Direct decisions mapped to highest yield activities for Q2 Optimization.</p>
+    </div>
+
+    <div class="rec-grid">
+        
+        <!-- Scale Up -->
+        <div class="rec-card anim-flip-in" style="animation-delay: 0.1s;">
+            <div class="rec-header bg-green">
+                <span class="icon">🚀</span>
+                <h3>Scale Up</h3>
+            </div>
+            <div class="rec-body">
+                <p class="rec-desc">These campaigns have <strong>High ROI & Low CAC</strong>. Triple down your marketing efforts.</p>
+                <div class="tag-cloud">
+                    {% for ch in top_channels %}
+                    <span class="tag">{{ ch['Channel'] }} Promo</span>
+                    {% endfor %}
+                    <span class="tag">Twitter Promo 12</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Optimize -->
+        <div class="rec-card anim-flip-in" style="animation-delay: 0.3s;">
+            <div class="rec-header bg-gold">
+                <span class="icon">⚙️</span>
+                <h3>Optimize & A/B Test</h3>
+            </div>
+            <div class="rec-body">
+                <p class="rec-desc">Moderate returns but <strong>Low Conversion Rates</strong>. Work on ad copy and landing pages.</p>
+                <div class="tag-cloud">
+                    <span class="tag">Email Campaigns</span>
+                    <span class="tag">Search Funnel 19</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stop -->
+        <div class="rec-card anim-flip-in" style="animation-delay: 0.5s;">
+            <div class="rec-header bg-red">
+                <span class="icon">🛑</span>
+                <h3>Stop Immediately</h3>
+            </div>
+            <div class="rec-body">
+                <p class="rec-desc"><strong>Negative ROI</strong> or extremely High CAC. Bleeding ad budget with no returns.</p>
+                <div class="tag-cloud">
+                    {% for ch in bottom_channels %}
+                    <span class="tag">{{ ch['Channel'] }} Promo</span>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="budget-panel anim-slide-up" style="animation-delay: 0.7s;">
+        <h3>💰 Automated Budget Redistribution</h3>
+        <ul class="budget-list">
+            <li><span class="bullet"></span><strong>Cut 100%</strong> of ad spend from the 'Stop' category.</li>
+            <li><span class="bullet"></span><strong>Re-allocate 70%</strong> of freed budget to 'Scale Up' channels.</li>
+            <li><span class="bullet"></span><strong>Invest 30%</strong> in A/B testing software for 'Optimize' campaigns.</li>
+        </ul>
+    </div>
+
+</section>
+{% endblock %}

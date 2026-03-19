@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampaignOptimizer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="dashboard-container">
+        
+        <!-- Navbar -->
+        <header class="header anim-fade-in">
+            <div class="logo">
+                <span class="logo-icon">✨</span>
+                <h1>Campaign<span class="highlight">Optimizer</span></h1>
+            </div>
+            <nav class="nav">
+                <a href="/" class="{% if active_page == 'home' %}active{% endif %}">Home</a>
+                
+                {% if session.get('logged_in') %}
+                    <a href="/dashboard" class="{% if active_page == 'dashboard' %}active{% endif %}">Dashboard</a>
+                    <a href="/visualizations" class="{% if active_page == 'visualizations' %}active{% endif %}">Analytics</a>
+                    <a href="/recommendations" class="{% if active_page == 'recommendations' %}active{% endif %}">Insights</a>
+                    <a href="/logout">Logout</a>
+                {% else %}
+                    <a href="/signup" class="{% if active_page == 'signup' %}active{% endif %}">Sign Up</a>
+                    <a href="/login" class="{% if active_page == 'login' %}active{% endif %}">Login</a>
+                {% endif %}
+                
+                <a href="/contact" class="{% if active_page == 'contact' %}active{% endif %}">Contact Us</a>
+            </nav>
+        </header>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-container">
+                {% for category, message in messages %}
+                    <div class="success-message anim-pop-in" style="margin: 1rem auto; max-width: 600px; padding: 1rem;">
+                        <strong>{{ message }}</strong>
+                    </div>
+                {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <main class="content-wrapper">
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer class="anim-fade-in" style="animation-delay: 0.5s;">
+            <p>&copy; 2026 CampaignOptimizer. All rights reserved.</p>
+        </footer>
+
+    </div>
+</body>
+</html>
